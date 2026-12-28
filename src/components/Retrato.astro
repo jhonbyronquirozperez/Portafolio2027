@@ -1,0 +1,71 @@
+---
+/**
+ * Retrato geométrico. Cada grupo `data-p` se mueve por separado: las piezas
+ * 0 a 3 corresponden, en orden, a las áreas de `src/data/areas.ts`.
+ */
+const puntos = [0, 1, 2, 3, 4].flatMap((fila) =>
+  [0, 1, 2, 3, 4]
+    // La mejilla es curva: las dos filas de abajo pierden puntos a la izquierda.
+    .filter((col) => !(fila > 2 && col < fila - 2))
+    .map((col) => `M${194 + col * 40} ${404 + fila * 40}h24v24h-24z`),
+).join('');
+---
+
+<svg
+  id="cara"
+  viewBox="40 10 720 850"
+  role="img"
+  aria-label="Retrato geométrico: código, tabla, un ojo de anillos y un candado forman una cara"
+>
+  <g data-p="cuerpo">
+    <path d="M60 860V800A190 190 0 0 1 250 610H550A190 190 0 0 1 740 800V860Z" fill="#1B1026"></path>
+    <path d="M320 560H480V710L400 800L320 710Z" fill="#FF6038"></path>
+  </g>
+  <g data-p="0">
+    <path d="M180 170H400V390H180Z" fill="#FFC21A"></path>
+    <path
+      d="M204 197H314M230 227H360M230 257H314M256 287H380M204 317H264M230 347H340"
+      stroke="#1B1026"
+      stroke-width="14"></path>
+    <circle cx="292" cy="285" r="46" fill="#fff"></circle>
+    <circle class="ojo" cx="292" cy="285" r="24" fill="#1B1026"></circle>
+  </g>
+  <g data-p="2">
+    <path d="M400 170H620V390H400Z" fill="#2A3BE8"></path>
+    <circle cx="510" cy="285" r="80" fill="#8FD6FF"></circle>
+    <circle cx="510" cy="285" r="54" fill="#2A3BE8"></circle>
+    <circle class="ojo" cx="510" cy="285" r="28" fill="#fff"></circle>
+  </g>
+  <g data-p="1">
+    <path d="M180 390H400V610H330A150 150 0 0 1 180 460Z" fill="#fff"></path>
+    <path d={puntos} fill="#1B1026"></path>
+  </g>
+  <g data-p="3">
+    <path d="M400 390H620V460A150 150 0 0 1 470 610H400Z" fill="#FF7EB0"></path>
+    <path d="M430 490H542V550H430Z" fill="#1B1026"></path>
+    <path d="M456 492V474A30 30 0 0 1 516 474V492" fill="none" stroke="#1B1026" stroke-width="14"
+    ></path>
+  </g>
+  <g data-p="pelo">
+    <path
+      d="M150 200A170 170 0 0 1 320 30H620V100A70 70 0 0 1 550 170H180V240H150Z"
+      fill="#1B1026"></path>
+  </g>
+  <path data-p="nariz" d="M400 250V440H450" fill="none" stroke="#1B1026" stroke-width="16"></path>
+</svg>
+
+<style>
+  #cara {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    overflow: visible;
+    display: block;
+    margin: auto;
+  }
+  @media (max-width: 820px) {
+    #cara {
+      max-width: 400px;
+    }
+  }
+</style>

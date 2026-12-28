@@ -1,0 +1,83 @@
+/* Base */
+:root{color-scheme:light;--rojo:#E8361D;--tomate:#FF6038;--negro:#1B1026;--lila:#B9A5FF;--niebla:#E9E5F8;--amarillo:#FFC21A;--rosa:#FF7EB0;--cielo:#8FD6FF;--azul:#2A3BE8;--g:clamp(30px,8vw,128px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--negro);font:500 17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+main{position:relative}
+section{padding:clamp(64px,9vw,136px) var(--g) clamp(110px,12vw,180px)}
+section>*{position:relative;z-index:2}
+#hilo{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+#hilo path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1,h2{margin:0;font-weight:900;font-stretch:82%;letter-spacing:-.025em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(42px,7vw,96px)}
+h3{margin:0;font-weight:800;font-size:clamp(21px,2vw,27px);line-height:1.15}
+p{margin:0;max-width:60ch}
+a{color:inherit}
+button,.boton{font:800 18px/1 Archivo,Arial,sans-serif;min-height:52px;padding:0 24px;border:0;background:var(--negro);color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--azul);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Inicio */
+.hero{min-height:min(100vh,900px);display:flex;flex-direction:column;gap:clamp(28px,4vw,56px);padding-top:24px}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px clamp(14px,2.4vw,34px);font-weight:700}
+nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+#mono{width:min(74%,1000px);aspect-ratio:828/343}
+.pie{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);align-items:end}
+h1{font-size:clamp(50px,8.4vw,124px)}
+.pie p{font-size:clamp(20px,2.1vw,30px);line-height:1.22;font-weight:700;text-wrap:balance}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.claro{background:#fff;color:var(--negro);box-shadow:inset 0 0 0 3px var(--negro)}
+@media(max-width:680px){.hero{min-height:0}#mono{width:100%}.pie{grid-template-columns:minmax(0,1fr)}nav{justify-content:space-between;font-size:15px}}
+
+/* Sobre mí */
+#sobre-mi{background:var(--niebla)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+#cara{width:100%;max-width:620px;height:auto;overflow:visible;display:block;margin:auto}
+.areas{list-style:none;margin:34px 0 0;padding:0;border-top:4px solid}
+.areas button{width:100%;min-height:76px;padding:14px 0;background:none;color:inherit;border-bottom:4px solid;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 16px;text-align:left;align-items:center;line-height:1.3}
+.areas i{width:30px;height:30px;grid-row:span 2;box-shadow:inset 0 0 0 3px var(--negro)}
+.areas b{font-weight:800;font-size:22px}
+.areas span{font-weight:500;font-size:16px}
+.areas [aria-pressed=true]{background:#fff;padding-inline:14px}
+.bio{margin-top:26px;font-size:18px}
+@media(max-width:820px){.dos{grid-template-columns:minmax(0,1fr)}#cara{max-width:400px}}
+
+/* Servicios */
+#servicios{background:var(--tomate)}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+#sec{margin:clamp(28px,4vw,56px) 0 14px;display:grid;gap:14px}
+.pista{display:grid;grid-template-columns:clamp(130px,17vw,220px) minmax(0,1fr);gap:16px;align-items:center;font-weight:800;font-size:clamp(17px,1.9vw,26px)}
+.pasos{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(4px,.6vw,9px)}
+.pasos button{min-height:0;height:clamp(48px,6vw,84px);padding:0;background:#DD411B}
+.pasos button:nth-child(8n+5),.pasos button:nth-child(8n+6),.pasos button:nth-child(8n+7),.pasos button:nth-child(8n+8){background:#EC4F28}
+.pasos button[aria-pressed=true]{background:var(--negro)}
+.pasos button.ya{background:#FFA98F}.pasos button.ya[aria-pressed=true]{background:#fff}
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,5vw,72px);border:4px solid}
+.serv div{padding:clamp(20px,2.4vw,34px);display:grid;gap:10px;align-content:start}
+.serv div+div{border-left:4px solid}
+@media(max-width:760px){.pista{grid-template-columns:minmax(0,1fr);gap:8px}.pasos{grid-template-columns:repeat(8,minmax(0,1fr))}.serv{grid-template-columns:minmax(0,1fr)}.serv div+div{border-left:0;border-top:4px solid}}
+
+/* Trayectoria */
+#trayectoria{background:var(--lila)}
+.disco{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(20px,3vw,40px)}
+#vinilo{aspect-ratio:1;width:100%;max-width:680px;touch-action:pan-y;cursor:grab}
+#vinilo canvas{display:block;width:100%!important;height:100%!important}
+#vinilo.plano canvas{border-radius:50%}
+.temas{list-style:none;margin:0;padding:0;border-top:4px solid}
+.temas button{width:100%;padding:18px 0;background:none;color:inherit;border-bottom:4px solid;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;text-align:left;line-height:1.25;font-weight:500;font-size:16px}
+.temas i{font-style:normal;font-weight:900;font-size:24px}
+.temas b{font-size:clamp(20px,2vw,26px);font-weight:800}
+.temas time{font-weight:700;padding-top:5px}
+.temas span{grid-column:2/-1}
+.temas [aria-pressed=true]{background:var(--negro);color:#fff;padding-inline:16px}
+@media(max-width:820px){.disco{grid-template-columns:minmax(0,1fr)}#vinilo{max-width:460px;margin:auto}}
+
+/* Contacto */
+#contacto{background:var(--negro);color:#fff;padding-bottom:40px}
+#contacto h2{font-size:clamp(46px,9vw,136px);max-width:9em}
+.fin{display:grid;gap:22px;margin:clamp(30px,5vw,72px) 0 clamp(70px,9vw,130px);justify-items:start;padding-left:clamp(20px,6vw,96px)}
+#correo{font-stretch:85%;font-size:clamp(13px,4vw,42px);font-weight:800;overflow-wrap:anywhere;text-underline-offset:.2em}
+#contacto .acc{margin:0}#contacto button{background:#fff;color:var(--negro)}
+#contacto .boton{background:none;box-shadow:inset 0 0 0 3px #fff}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:16px}

@@ -1,0 +1,125 @@
+---
+import { TRAYECTORIA } from '../data/trayectoria';
+---
+
+<section id="trayectoria">
+  <h2>Mi trayectoria, lado A</h2>
+  <div class="disco">
+    <div
+      id="vinilo"
+      role="img"
+      aria-label="Vinilo en 3D con cuatro bandas de color, una por cada etapa"
+    >
+    </div>
+    <ul id="temas">
+      {
+        TRAYECTORIA.map((etapa, i) => (
+          <li>
+            <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <i>A{i + 1}</i>
+              <b>{etapa.lugar}</b>
+              <time>{etapa.fechas}</time>
+              <span>{etapa.detalle}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  #trayectoria {
+    background: var(--lila);
+  }
+  .disco {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: center;
+    margin-top: clamp(20px, 3vw, 40px);
+  }
+  #vinilo {
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 680px;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  #vinilo :global(canvas) {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    animation: aparecer 0.4s ease-out;
+  }
+  #vinilo:global(.plano) :global(canvas) {
+    border-radius: 50%;
+  }
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--linea) solid;
+  }
+  button {
+    width: 100%;
+    padding: 20px 0;
+    background: none;
+    color: inherit;
+    border-bottom: var(--linea) solid var(--negro);
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    text-align: left;
+    line-height: 1.35;
+    font-weight: 500;
+    font-size: 16px;
+    align-items: baseline;
+    transition:
+      background-color var(--suave),
+      padding var(--suave);
+  }
+  @media (hover: hover) {
+    button:hover {
+      background: #fff4;
+      padding-inline: 16px;
+    }
+  }
+  button[aria-pressed='true'] {
+    background: var(--negro);
+    color: #fff;
+    padding-inline: 16px;
+  }
+  i {
+    font-style: normal;
+    font-weight: 900;
+    font-size: 21px;
+  }
+  b {
+    font-size: clamp(20px, 1.8vw, 24px);
+    font-weight: 800;
+  }
+  time {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  span {
+    grid-column: 2/-1;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 820px) {
+    .disco {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #vinilo {
+      max-width: 460px;
+      margin: auto;
+    }
+  }
+</style>

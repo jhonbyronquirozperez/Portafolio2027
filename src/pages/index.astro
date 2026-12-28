@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Hilo from '../components/Hilo.astro';
+import Inicio from '../components/Inicio.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Servicios from '../components/Servicios.astro';
+import Trayectoria from '../components/Trayectoria.astro';
+import Contacto from '../components/Contacto.astro';
+---
+
+<Base>
+  <Cabecera />
+  <main id="inicio">
+    <Hilo />
+    <Inicio />
+    <SobreMi />
+    <Servicios />
+    <Trayectoria />
+    <Contacto />
+  </main>
+</Base>
+
+<script>
+  import '../scripts/principal';
+</script>

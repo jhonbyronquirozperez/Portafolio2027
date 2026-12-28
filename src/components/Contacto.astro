@@ -1,0 +1,84 @@
+---
+import { SITIO } from '../data/sitio';
+---
+
+<section id="contacto">
+  <h2>Cuéntame qué no te cuadra</h2>
+  <div class="datos">
+    <a id="correo" href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>
+    <div class="acciones">
+      <button id="copiar" type="button" aria-live="polite">Copiar correo</button>
+      <a class="boton linkedin" href={SITIO.linkedin}>LinkedIn</a>
+    </div>
+  </div>
+  <footer>
+    <span>{SITIO.nombre}, {SITIO.ciudad}</span>
+    <a href="#inicio">Volver arriba</a>
+  </footer>
+</section>
+
+<style>
+  #contacto {
+    background: var(--negro);
+    color: #fff;
+    padding-bottom: 32px;
+  }
+  #contacto :focus-visible {
+    outline-color: #8fd6ff;
+  }
+  h2 {
+    font-size: clamp(46px, 8vw, 120px);
+    line-height: 0.95;
+    max-width: 9em;
+  }
+  .datos {
+    display: grid;
+    gap: 24px;
+    margin: clamp(30px, 5vw, 72px) 0 clamp(70px, 8vw, 120px);
+    justify-items: start;
+    /* Deja sitio a la punta del hilo, que termina señalando el correo. */
+    padding-left: clamp(20px, 6vw, 96px);
+  }
+  #correo {
+    font-stretch: 85%;
+    font-size: clamp(13px, 4vw, 40px);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.2em;
+  }
+  #correo:hover {
+    text-decoration-color: var(--rojo);
+  }
+  #copiar {
+    background: #fff;
+    color: var(--negro);
+  }
+  #copiar:hover {
+    background: var(--lila);
+  }
+  .linkedin {
+    background: none;
+    box-shadow: inset 0 0 0 var(--linea) #fff;
+  }
+  .linkedin:hover {
+    background: #fff;
+    color: var(--negro);
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    border-top: 1px solid #ffffff40;
+    padding-top: 20px;
+  }
+  footer a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-underline-offset: 0.25em;
+  }
+</style>

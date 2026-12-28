@@ -1,0 +1,111 @@
+---
+/** Caja de ritmos: una pista por área y 16 pasos por pista. */
+import { AREAS } from '../data/areas';
+---
+
+<div>
+  <div class="titulo">
+    <h2>Cuatro áreas, un solo ritmo</h2>
+    <button id="suena" type="button" aria-pressed="false">Que suene</button>
+  </div>
+  <div id="sec">
+    {
+      AREAS.map((area, i) => (
+        <div class="pista">
+          <span>{area.nombre}</span>
+          <div class="pasos" role="group" aria-label={area.nombre}>
+            {[...area.patron].map((paso, k) => (
+              <button
+                type="button"
+                data-i={i}
+                data-k={k}
+                aria-pressed={paso === 'x' ? 'true' : 'false'}
+                aria-label={`Paso ${k + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <p>Toca los cuadros para armar tu propio ritmo.</p>
+</div>
+
+<style>
+  .titulo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+  }
+  #suena {
+    min-width: 132px;
+    justify-content: center;
+  }
+  #suena[aria-pressed='true'] {
+    background: #fff;
+    color: var(--negro);
+  }
+  @media (hover: hover) {
+    #suena:hover {
+      background: #fff;
+      color: var(--negro);
+    }
+  }
+  #sec {
+    margin: clamp(28px, 4vw, 56px) 0 16px;
+    display: grid;
+    gap: 12px;
+  }
+  .pista {
+    display: grid;
+    grid-template-columns: clamp(130px, 15vw, 200px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    font-weight: 800;
+    font-size: clamp(17px, 1.6vw, 22px);
+  }
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: clamp(4px, 0.6vw, 9px);
+  }
+  .pasos button {
+    min-height: 0;
+    height: clamp(48px, 5.4vw, 76px);
+    padding: 0;
+    background: #dd411b;
+    transition: none;
+  }
+  .pasos button:nth-child(8n + 5),
+  .pasos button:nth-child(8n + 6),
+  .pasos button:nth-child(8n + 7),
+  .pasos button:nth-child(8n + 8) {
+    background: #ec4f28;
+  }
+  @media (hover: hover) {
+    .pasos button:hover {
+      box-shadow: inset 0 0 0 var(--linea) var(--negro);
+    }
+  }
+  .pasos button[aria-pressed='true'] {
+    background: var(--negro);
+  }
+  .pasos button.ya {
+    background: #ffa98f;
+  }
+  .pasos button.ya[aria-pressed='true'] {
+    background: #fff;
+  }
+
+  @media (max-width: 760px) {
+    .pista {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .pasos {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+</style>

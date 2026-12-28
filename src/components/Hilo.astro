@@ -1,0 +1,21 @@
+---
+/** Línea continua que dibuja las iniciales y recorre la página al bajar. */
+---
+
+<svg id="hilo" aria-hidden="true"></svg>
+
+<style>
+  #hilo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+  }
+  #hilo :global(path) {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

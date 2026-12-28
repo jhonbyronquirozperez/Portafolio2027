@@ -1,0 +1,75 @@
+---
+import { SITIO } from '../data/sitio';
+---
+
+<section id="s-inicio">
+  <div id="mono" role="img" aria-label="Iniciales JBQ dibujadas con una sola línea roja">
+    <noscript>
+      <svg viewBox="17 37 828 366" aria-hidden="true">
+        <path
+          d="M40 300A80 80 0 0 0 200 300V60H325A75 75 0 0 1 325 210H200H340A85 85 0 0 1 340 380H685A160 160 0 0 1 685 60A160 160 0 0 1 798 333L735 270L830 365"
+          fill="none"
+          stroke="#E8361D"
+          stroke-width="28"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+    </noscript>
+  </div>
+  <div class="pie">
+    <h1>{SITIO.nombre}</h1>
+    <div>
+      <p>{SITIO.lema}</p>
+      <div class="acciones">
+        <a class="boton" href="#contacto">Hablemos</a>
+        <a class="boton claro" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    min-height: min(calc(100svh - var(--cabecera)), 860px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(28px, 4vw, 56px);
+    padding-block: clamp(28px, 4vw, 56px) clamp(56px, 6vw, 88px);
+  }
+  #mono {
+    width: min(74%, 1000px);
+    aspect-ratio: 828/343;
+  }
+  .pie {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 28px clamp(28px, 6vw, 96px);
+    align-items: end;
+  }
+  h1 {
+    font-size: clamp(50px, 8vw, 116px);
+    line-height: 0.95;
+  }
+  p {
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.25;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .acciones {
+    margin-top: 24px;
+  }
+
+  @media (max-width: 680px) {
+    section {
+      min-height: 0;
+    }
+    #mono {
+      width: 100%;
+    }
+    .pie {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

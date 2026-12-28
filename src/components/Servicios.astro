@@ -1,0 +1,49 @@
+---
+import Secuenciador from './Secuenciador.astro';
+import { SERVICIOS } from '../data/servicios';
+---
+
+<section id="servicios">
+  <Secuenciador />
+  <div class="servicios">
+    {
+      SERVICIOS.map(({ nombre, detalle }) => (
+        <div>
+          <h3>{nombre}</h3>
+          <p>{detalle}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  #servicios {
+    background: var(--tomate);
+  }
+  .servicios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(40px, 5vw, 72px);
+    border: var(--linea) solid;
+  }
+  .servicios div {
+    padding: clamp(22px, 2.4vw, 34px);
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .servicios div + div {
+    border-left: var(--linea) solid;
+  }
+
+  @media (max-width: 760px) {
+    .servicios {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .servicios div + div {
+      border-left: 0;
+      border-top: var(--linea) solid;
+    }
+  }
+</style>

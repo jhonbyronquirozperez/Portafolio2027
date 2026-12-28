@@ -1,0 +1,161 @@
+/* Archivo recortada a latín, anchos 82–100 % y pesos 500–900 (ver README). */
+@font-face {
+  font-family: Archivo;
+  src: url('../assets/fonts/archivo-latin.woff2') format('woff2');
+  font-weight: 500 900;
+  font-stretch: 82% 100%;
+  font-display: swap;
+}
+
+/* Arial con las medidas de Archivo: al llegar la fuente, el texto no salta. */
+@font-face {
+  font-family: 'Archivo respaldo';
+  src: local('Arial');
+  font-weight: 500;
+  size-adjust: 99.8%;
+  ascent-override: 88.0%;
+  descent-override: 21.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo respaldo';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 800;
+  size-adjust: 99.2%;
+  ascent-override: 88.5%;
+  descent-override: 21.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo respaldo';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 900;
+  size-adjust: 91.6%;
+  ascent-override: 95.9%;
+  descent-override: 22.9%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+  --rojo: #e8361d;
+  --tomate: #ff6038;
+  --negro: #1b1026;
+  --lila: #b9a5ff;
+  --niebla: #e9e5f8;
+  --azul: #2a3be8;
+
+  --fuente: Archivo, 'Archivo respaldo', Arial, sans-serif;
+  /* Margen lateral: el hilo rojo corre por el centro de este espacio. */
+  --g: clamp(30px, 8vw, 128px);
+  --cabecera: 64px;
+  --linea: 2px;
+  --suave: 0.18s ease-out;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--cabecera);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--negro);
+  font: 500 17px/1.55 var(--fuente);
+  overflow-x: clip;
+}
+main {
+  position: relative;
+}
+section {
+  padding: clamp(64px, 8vw, 120px) var(--g) clamp(110px, 12vw, 176px);
+}
+section > * {
+  position: relative;
+  z-index: 2;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 82%;
+  letter-spacing: -0.022em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(38px, 5.6vw, 80px);
+}
+h3 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(20px, 1.8vw, 25px);
+  line-height: 1.2;
+}
+p {
+  margin: 0;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+
+button,
+.boton {
+  font: 700 17px/1 var(--fuente);
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--negro);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition:
+    background-color var(--suave),
+    color var(--suave),
+    box-shadow var(--suave);
+}
+.boton:hover {
+  background: var(--rojo);
+}
+.boton.claro {
+  background: #fff;
+  color: var(--negro);
+  box-shadow: inset 0 0 0 var(--linea) var(--negro);
+}
+.boton.claro:hover {
+  background: var(--negro);
+  color: #fff;
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
