@@ -4,7 +4,7 @@ export const SITIO = {
   ciudad: 'Medellín',
   descripcion:
     'Jhon Byron Quiroz, la persona de tecnología de las empresas que no tienen una. Medellín, Colombia.',
-  lema: 'Soy la persona de tecnología de las empresas que no tienen una.',
+  lema: 'Tú conoces tu negocio. Yo construyo la tecnología que lo hace funcionar.',
   correo: 'jhonbyronquirozperez043@gmail.com',
   linkedin: 'https://www.linkedin.com/in/jhon-byron-quiroz-perez-504364427/',
 } as const;
