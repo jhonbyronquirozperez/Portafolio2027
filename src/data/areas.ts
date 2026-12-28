@@ -18,14 +18,14 @@ export const AREAS: Area[] = [
     patron: 'x...x...x...x...',
   },
   {
-    nombre: 'Datos',
+    nombre: 'Ingeniería de Datos',
     detalle: 'Inventario, ventas e informes que cuadran.',
     color: '#FFFFFF',
     patron: '..x...x...x...x.',
   },
   {
-    nombre: 'IA aplicada',
-    detalle: 'Solo donde de verdad ahorre trabajo.',
+    nombre: 'Educación y tecnología',
+    detalle: 'Que tu equipo entienda y domine las herramientas.',
     color: '#2A3BE8',
     patron: 'x..x..x...x..x..',
   },
